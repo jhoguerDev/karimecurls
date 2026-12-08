@@ -32,6 +32,7 @@
   --color-rose-hover: #DF9396;
   --color-sage-hover: #7E997E;
   --color-sage-soft:  #D6E0D6;   /* tinte suave para fondos de iconos/secciones */
+  --color-sage-mid:   #C4D2C4;   /* verde claro intermedio: tarjetas verdes (9:1 con la tinta) */
   --color-rose-soft:  #F6DCDD;   /* tinte suave de rosa: degradados e indicadores activos */
   --color-rose-mist:  #FDF5F5;   /* rosa casi blanco: superficies rosadas, hover y error */
   --color-cream-light:#FBFAF7;   /* crema aclarado: base de las superficies */
@@ -75,6 +76,9 @@
   --surface:
     radial-gradient(120% 60% at 0% 0%, rgba(214, 224, 214, .85) 0%, rgba(214, 224, 214, 0) 60%),
     linear-gradient(180deg, var(--color-white) 0%, var(--color-cream-light) 100%);
+  --surface-sage:
+    radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, var(--color-sage-soft) 0%, var(--color-sage-mid) 100%);
   --surface-rose:
     radial-gradient(120% 60% at 100% 0%, rgba(232, 168, 170, .28) 0%, rgba(232, 168, 170, 0) 60%),
     linear-gradient(180deg, var(--color-white) 0%, var(--color-rose-mist) 100%);
@@ -1135,8 +1139,26 @@ h1 em, h2 em, .logo__text em {
 }
 
 /* ---------- 6.7 Reservas (formulario) ---------- */
-.booking { display: grid; gap: var(--space-lg); align-items: start; }
-.booking__intro > p:not(.eyebrow) { margin-top: var(--space-sm); }
+.booking { display: grid; gap: var(--space-md); }
+
+/* Columna de texto como tarjeta verde (contrapunto de la tarjeta blanca del formulario):
+   misma forma, sombra y altura; el aviso rosa de la foto se apoya en la parte inferior */
+.booking__intro {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  background: var(--surface-sage);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    var(--shadow-card-sage),
+    inset 0 1px 0 rgba(255, 255, 255, .8),
+    inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.booking__intro > p:not(.eyebrow) { margin-top: var(--space-sm); color: var(--color-ink-soft); }
+.section--sage .booking__intro .eyebrow::before { background: var(--color-rose); }
+.booking__intro .checklist .icon { background: var(--color-white); }
+.booking__intro .photo-tip { margin-top: auto; box-shadow: 0 10px 24px -14px rgba(154, 74, 80, .45); }
+.booking__intro .checklist { margin-bottom: var(--space-md); }
 
 .checklist { display: grid; gap: .6rem; margin-top: var(--space-md); }
 .checklist li { display: flex; align-items: center; gap: .6rem; font-weight: 500; }
@@ -1145,14 +1167,14 @@ h1 em, h2 em, .logo__text em {
   height: 26px;
   padding: 5px;
   border-radius: 9px;
-  background: var(--surface);
+  background: var(--tile-sage);
   box-shadow: var(--shadow-tile-sage);
   stroke-width: 2.5;
 }
 
 .booking-form {
   display: grid;
-  gap: 1.1rem var(--space-md);
+  gap: 1rem var(--space-md);
   padding: var(--space-md);
   /* Brillo rosado arriba a la derecha sobre base blanca: borde superior limpio */
   background: var(--surface-rose);
@@ -1164,22 +1186,22 @@ h1 em, h2 em, .logo__text em {
 .booking-form__head {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding-bottom: var(--space-sm);
+  gap: .85rem;
+  padding-bottom: .9rem;
   border-bottom: 1px dashed var(--color-line);
 }
 .booking-form__icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-tile);
   background: var(--tile-rose);
   box-shadow: var(--shadow-tile-rose);
   flex-shrink: 0;
 }
-.booking-form__icon .icon { width: 24px; height: 24px; }
-.booking-form__title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.booking-form__icon .icon { width: 20px; height: 20px; }
+.booking-form__title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
 .booking-form__subtitle { font-size: var(--fs-sm); color: var(--color-ink-soft); }
 
 .field { display: flex; flex-direction: column; gap: .4rem; }
@@ -1189,7 +1211,7 @@ h1 em, h2 em, .logo__text em {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 50px;
+  min-height: 46px;
   padding: .75rem 1rem;
   border: 1.5px solid rgba(43, 43, 43, .18);
   border-radius: var(--radius-sm);
@@ -1197,19 +1219,20 @@ h1 em, h2 em, .logo__text em {
   box-shadow: inset 0 1px 2px rgba(43, 43, 43, .04);
   transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
 }
-.field textarea { resize: vertical; min-height: 96px; }
+.field textarea { resize: vertical; min-height: 0; } /* la altura la marcan sus rows */
 .optional { font-weight: 400; color: var(--color-ink-soft); }
 
 /* Aviso destacado de la foto: tinte rosa, icono en cuadro y título en rosa oscuro */
 .photo-tip {
   display: flex;
+  margin-top: var(--space-md);
   gap: var(--space-sm);
   align-items: flex-start;
   padding: var(--space-sm);
   border: 1px solid rgba(232, 168, 170, .7);
   border-radius: var(--radius);
   background: var(--color-rose-mist);
-  box-shadow: 0 8px 20px -14px rgba(154, 74, 80, .45);
+  box-shadow: var(--shadow-card-sage);
   font-size: var(--fs-sm);
   color: var(--color-ink-soft);
 }
@@ -1250,7 +1273,7 @@ h1 em, h2 em, .logo__text em {
 
 .booking-form__status { margin-top: .75rem; font-size: var(--fs-sm); font-weight: 600; text-align: center; }
 .booking-form__status:empty { display: none; }
-.booking-form__legal { margin-top: .75rem; font-size: var(--fs-xs); color: var(--color-ink-soft); text-align: center; }
+.booking-form__legal { margin-top: .6rem; font-size: var(--fs-xs); color: var(--color-ink-soft); text-align: center; }
 
 /* ---------- 6.8 Contacto: tarjeta de acciones y datos + mapa ---------- */
 .contact { display: grid; gap: var(--space-md); }
@@ -1634,7 +1657,7 @@ h1 em, h2 em, .logo__text em {
   .case--featured { grid-column: 1 / -1; }
   .carousel__track { grid-auto-columns: calc((100% - var(--space-md)) / 2); }
 
-  .booking-form { grid-template-columns: repeat(2, 1fr); padding: var(--space-lg); }
+  .booking-form { grid-template-columns: repeat(2, 1fr); padding: 1.75rem 2rem 1.5rem; }
   .field--full { grid-column: 1 / -1; }
 
   .site-footer__grid { grid-template-columns: 2fr 1fr 1fr; }
@@ -1695,8 +1718,8 @@ h1 em, h2 em, .logo__text em {
   .nav__link.is-active { color: var(--color-ink); }
 
   .about { grid-template-columns: 5fr 6fr; gap: 5rem; }
-  .booking { grid-template-columns: 5fr 7fr; gap: 4rem; }
-  .booking__intro { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .booking { grid-template-columns: 5fr 7fr; gap: var(--space-lg); }
+  .booking__intro { padding: 2rem; }
   .contact { grid-template-columns: 5fr 6fr; gap: var(--space-lg); align-items: stretch; }
   .carousel__track { grid-auto-columns: calc((100% - 2 * var(--space-md)) / 3); }
 
