@@ -1215,16 +1215,17 @@ h1 em, h2 em, .logo__text em {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
-.contact-card__actions { display: grid; gap: .75rem; }
+
 
 /* Datos: filas con icono, separadas del resto por líneas punteadas (como las tarjetas de servicios) */
-.contact-card__info {
+/* Selector doble para ganar al reset ul[class] { padding: 0 } */
+.contact-card .contact-card__info {
   display: grid;
-  gap: var(--space-sm);
-  padding-block: var(--space-md);
+  gap: var(--space-md);
+  padding: var(--space-md) .25rem;
   border-block: 1px dashed var(--color-line);
 }
-.contact-card__info li { display: flex; gap: var(--space-sm); align-items: flex-start; }
+.contact-card__info li { display: flex; gap: var(--space-sm); align-items: center; }
 .contact-card__info strong {
   display: block;
   margin-bottom: .15rem;
@@ -1233,11 +1234,12 @@ h1 em, h2 em, .logo__text em {
   text-transform: uppercase;
 }
 .contact-card__info small { display: block; margin-top: .15rem; color: var(--color-ink-soft); }
+/* Iconos de la tarjeta: mismo tamaño en datos y redes (cuadro 40 px, icono 20 px) */
 .contact__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-tile);
   background: var(--tile-sage);
   box-shadow: var(--shadow-tile-sage);
@@ -1254,6 +1256,9 @@ h1 em, h2 em, .logo__text em {
 }
 .contact-card__social { display: grid; gap: .75rem; }
 .contact-card .social-btn { min-width: 0; box-shadow: var(--shadow-card); }
+.contact-card .social-btn__icon { width: 40px; height: 40px; }
+.contact__icon .icon,
+.contact-card .social-btn__icon .icon { width: 20px; height: 20px; }
 
 /* Mapa con marco blanco y etiqueta de ubicación */
 .contact__map {
