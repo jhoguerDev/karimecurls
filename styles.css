@@ -478,8 +478,8 @@ h1 em, h2 em, .logo__text em {
   content: "";
   position: absolute;
   top: 0;
-  left: var(--space-md);
-  right: var(--space-md);
+  left: var(--radius-lg);
+  right: var(--radius-lg);
   height: 3px;
   border-radius: 0 0 3px 3px;
   background: linear-gradient(90deg, var(--color-sage), var(--color-rose));
@@ -983,23 +983,34 @@ h1 em, h2 em, .logo__text em {
 .booking-form {
   display: grid;
   gap: var(--space-sm) var(--space-md);
-  position: relative;
   padding: var(--space-md);
+  /* Brillo rosado arriba a la derecha sobre base blanca: borde superior limpio */
   background: var(--surface-rose);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card-sage);
+  box-shadow: var(--shadow-card-sage), inset 0 1px 0 rgba(255, 255, 255, .9);
 }
-/* Misma línea de acento que las tarjetas de servicios */
-.booking-form::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: var(--space-md);
-  right: var(--space-md);
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: linear-gradient(90deg, var(--color-sage), var(--color-rose));
+
+/* Encabezado del cuadro de reservas */
+.booking-form__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px dashed var(--color-line);
 }
+.booking-form__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-tile);
+  background: var(--tile-rose);
+  box-shadow: var(--shadow-tile-rose);
+  flex-shrink: 0;
+}
+.booking-form__icon .icon { width: 24px; height: 24px; }
+.booking-form__title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+.booking-form__subtitle { font-size: var(--fs-sm); color: var(--color-ink-soft); }
 
 .field { display: flex; flex-direction: column; gap: .35rem; }
 .field label { font-size: var(--fs-sm); font-weight: 600; }
