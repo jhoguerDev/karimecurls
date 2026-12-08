@@ -191,20 +191,9 @@ function initHeroSlider() {
 
 
 /* ==========================================================================
-   Servicios: acordeón + botones "Reservar este servicio"
+   Servicios: botones "Reservar este servicio"
    ========================================================================== */
 function initServices() {
-  document.querySelectorAll('.service-card__toggle').forEach((toggle) => {
-    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
-    if (!panel) return;
-
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(open));
-      panel.classList.toggle('is-open', open);
-    });
-  });
-
   // Preselecciona el servicio en el formulario y lleva a la sección de reservas
   const select = document.getElementById('f-service');
   document.querySelectorAll('[data-service]').forEach((btn) => {
@@ -215,6 +204,57 @@ function initServices() {
       // Mueve el foco al primer campo tras el desplazamiento suave
       setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 600);
     });
+  });
+}
+
+
+/* ==========================================================================
+   Servicios: "Ver qué incluye" abre un modal (<dialog> nativo) con el
+   detalle completo, copiado de la tarjeta pulsada
+   ========================================================================== */
+function initServiceModal() {
+  const dialog = document.getElementById('service-modal');
+  const toggles = document.querySelectorAll('.service-card__toggle');
+  if (!dialog || !toggles.length || typeof dialog.showModal !== 'function') return;
+
+  const $ = (selector) => dialog.querySelector(selector);
+  const book = $('.service-modal__book');
+  let lastFocused = null;
+  let restoreFocus = true;
+
+  const fill = (card) => {
+    $('.service-modal__icon').innerHTML = card.querySelector('.service-card__icon').innerHTML;
+    $('.service-modal__title').innerHTML = card.querySelector('.service-card__title').innerHTML;
+    $('.service-modal__desc').textContent = card.querySelector('.service-card__desc').textContent;
+    $('.service-modal__pricing .service-card__price').innerHTML = card.querySelector('.service-card__price').innerHTML;
+    $('.service-modal__pricing .service-card__note').textContent = card.querySelector('.service-card__note').textContent;
+    $('.service-modal__steps').replaceChildren(card.querySelector('.steps').cloneNode(true));
+    book.dataset.service = card.querySelector('[data-service]').dataset.service;
+    dialog.classList.toggle('is-featured', card.classList.contains('service-card--featured'));
+  };
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      fill(toggle.closest('.service-card'));
+      lastFocused = toggle;
+      restoreFocus = true;
+      dialog.showModal();
+      $('.service-modal__card').scrollTop = 0;
+      document.body.classList.add('no-scroll');
+    });
+  });
+
+  const close = () => dialog.close();
+  $('.service-modal__close').addEventListener('click', close);
+  // Cerrar haciendo clic en el fondo oscuro
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+  // "Reservar este servicio": cierra el modal y deja que el enlace baje a #reservas
+  // (la preselección del servicio la hace initServices vía [data-service])
+  book.addEventListener('click', () => { restoreFocus = false; close(); });
+
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('no-scroll');
+    if (restoreFocus) lastFocused?.focus({ preventScroll: true });
   });
 }
 
@@ -456,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNav();
   initReveal();
   initServices();
+  initServiceModal();
   initLightbox();
   initCarousel();
   initBookingForm();

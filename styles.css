@@ -726,20 +726,12 @@ h1 em, h2 em, .logo__text em {
 }
 .service-card__toggle:hover { color: var(--color-rose-text); }
 .service-card__toggle .icon { transition: transform .3s var(--ease); }
-.service-card__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.service-card__toggle:hover .icon { transform: translateX(3px); }
 
-/* Sin JS el contenido queda visible; con JS se convierte en acordeón animado
-   (técnica grid 0fr → 1fr para animar altura automática) */
+/* Sin JS el detalle queda visible en la tarjeta; con JS se abre en un modal */
 .service-card__toggle { display: none; }
 .js .service-card__toggle { display: flex; }
-.js .service-card__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows .4s var(--ease), visibility .4s;
-}
-.js .service-card__panel.is-open { grid-template-rows: 1fr; visibility: visible; }
-.service-card__panel-inner { overflow: hidden; }
+.js .service-card__panel { display: none; } /* con JS el detalle se ve en el modal */
 
 .steps { display: grid; gap: .85rem; padding: .25rem 0 var(--space-sm); }
 .steps li {
@@ -1280,12 +1272,30 @@ h1 em, h2 em, .logo__text em {
   position: relative;
   min-height: 360px;
   overflow: hidden;
-  border: 8px solid var(--color-white);
+  isolation: isolate; /* recorta el iframe con las esquinas redondeadas en todos los navegadores */
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   background: var(--color-sage-soft);
 }
-.contact__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.contact__map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: saturate(.8); /* colores del mapa más suaves, acordes a la paleta */
+}
+/* Filo fino interior (como el borde de las tarjetas), por encima del mapa */
+.contact__map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(43, 43, 43, .1), inset 0 0 0 4px rgba(255, 255, 255, .55);
+  pointer-events: none;
+}
+.contact__map-badge { z-index: 2; }
 .contact__map-badge {
   position: absolute;
   left: 1rem;
@@ -1393,6 +1403,97 @@ h1 em, h2 em, .logo__text em {
 .wa-float__label { display: none; }
 
 /* --- Lightbox (elemento <dialog> nativo) --- */
+/* --- Modal de servicios --- */
+.service-modal {
+  width: min(560px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--color-ink);
+}
+.service-modal[open] { animation: modal-in .35s var(--ease); }
+.service-modal:focus,
+.service-modal__card:focus { outline: none; } /* contenedores: el foco visible va a sus botones */
+.service-modal::backdrop {
+  background: rgba(43, 43, 43, .5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.service-modal__card {
+  position: relative;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-hover);
+}
+.service-modal.is-featured .service-modal__card { background: var(--surface-rose); }
+
+/* Barra de desplazamiento del modal: fina, en la paleta y sin tocar las esquinas.
+   Chrome/Edge/Safari usan ::-webkit-scrollbar (sin flechas y con margen en las esquinas);
+   Firefox, que no lo soporta, usa las propiedades estándar */
+@supports not selector(::-webkit-scrollbar) {
+  .service-modal__card { scrollbar-width: thin; scrollbar-color: var(--color-sage) transparent; }
+  .service-modal.is-featured .service-modal__card { scrollbar-color: var(--color-rose) transparent; }
+}
+.service-modal__card::-webkit-scrollbar { width: 10px; }
+.service-modal__card::-webkit-scrollbar-track { margin-block: var(--radius-lg); background: transparent; }
+.service-modal__card::-webkit-scrollbar-thumb {
+  border: 3px solid transparent; /* deja aire alrededor del pulgar */
+  border-radius: var(--radius-pill);
+  background: var(--color-sage) padding-box;
+}
+.service-modal__card::-webkit-scrollbar-thumb:hover { background-color: var(--color-sage-hover); }
+.service-modal.is-featured .service-modal__card::-webkit-scrollbar-thumb { background-color: var(--color-rose); }
+
+.service-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  transition: background .25s var(--ease), transform .25s var(--ease);
+}
+.service-modal__close:hover { background: var(--tile-rose); transform: rotate(90deg); }
+
+.service-modal__head { display: flex; align-items: center; gap: var(--space-sm); padding-right: 3rem; }
+.service-modal__icon { margin-bottom: 0; flex-shrink: 0; }
+.service-modal.is-featured .service-modal__icon { background: var(--tile-rose); box-shadow: var(--shadow-tile-rose); }
+.service-modal__eyebrow,
+.service-modal__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--color-rose-text);
+}
+.service-modal__title { margin-top: .15rem; font-size: var(--fs-h3); }
+.service-modal__desc { margin-top: var(--space-sm); color: var(--color-ink-soft); }
+.service-modal__pricing {
+  margin-top: var(--space-md);
+  padding-block: var(--space-sm);
+  border-block: 1px dashed var(--color-line);
+}
+.service-modal__pricing .service-card__price { margin-top: 0; padding-top: 0; border-top: 0; }
+.service-modal__pricing .service-card__note { margin-bottom: 0; }
+.service-modal__label { margin-top: var(--space-md); margin-bottom: .75rem; }
+.service-modal__book { margin-top: var(--space-sm); }
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
 .lightbox {
   width: 100%;
   max-width: 100%;

@@ -164,8 +164,8 @@
             <p class="service-card__price">$60–$80 <span>USD</span></p>
             <p class="service-card__note">Te confirmo el precio antes de reservar.</p>
 
-            <button class="service-card__toggle" type="button" aria-expanded="false" aria-controls="servicio-1">
-              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-1">
+              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </button>
             <div class="service-card__panel" id="servicio-1">
               <div class="service-card__panel-inner">
@@ -188,8 +188,8 @@
             <p class="service-card__price">$80–$120 <span>USD</span></p>
             <p class="service-card__note">El valor varía según la densidad del cabello. Te confirmo el precio antes de reservar.</p>
 
-            <button class="service-card__toggle" type="button" aria-expanded="false" aria-controls="servicio-2">
-              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-2">
+              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </button>
             <div class="service-card__panel" id="servicio-2">
               <div class="service-card__panel-inner">
@@ -212,8 +212,8 @@
             <p class="service-card__price">$140–$180 <span>USD</span></p>
             <p class="service-card__note">El valor varía según la densidad del cabello. Te confirmo el precio antes de reservar.</p>
 
-            <button class="service-card__toggle" type="button" aria-expanded="false" aria-controls="servicio-3">
-              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-3">
+              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </button>
             <div class="service-card__panel" id="servicio-3">
               <div class="service-card__panel-inner">
@@ -236,8 +236,8 @@
             <p class="service-card__price">$100–$140 <span>USD</span></p>
             <p class="service-card__note">Según la densidad y las necesidades de su cabello. Te confirmo el precio antes de reservar.</p>
 
-            <button class="service-card__toggle" type="button" aria-expanded="false" aria-controls="servicio-4">
-              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-4">
+              Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </button>
             <div class="service-card__panel" id="servicio-4">
               <div class="service-card__panel-inner">
@@ -715,6 +715,32 @@
     <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
     <span class="wa-float__label">¿Hablamos?</span>
   </a>
+
+  <!-- ===================== MODAL DE SERVICIOS =====================
+       Se rellena desde la tarjeta pulsada (script.js → initServiceModal),
+       así el contenido de cada servicio vive en un solo sitio del HTML. -->
+  <dialog class="service-modal" id="service-modal" aria-labelledby="service-modal-title">
+    <div class="service-modal__card">
+      <button class="service-modal__close" type="button" aria-label="Cerrar" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div class="service-modal__head">
+        <span class="service-card__icon service-modal__icon" aria-hidden="true"></span>
+        <div>
+          <p class="service-modal__eyebrow">Servicio</p>
+          <h3 class="service-modal__title" id="service-modal-title"></h3>
+        </div>
+      </div>
+      <p class="service-modal__desc"></p>
+      <div class="service-modal__pricing">
+        <p class="service-card__price"></p>
+        <p class="service-card__note"></p>
+      </div>
+      <p class="service-modal__label">Qué incluye</p>
+      <div class="service-modal__steps"></div>
+      <a class="btn btn--primary btn--lg btn--block service-modal__book" href="#reservas" data-service="">Reservar este servicio</a>
+    </div>
+  </dialog>
 
   <!-- ===================== LIGHTBOX DE LA GALERÍA ===================== -->
   <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada de la galería">
