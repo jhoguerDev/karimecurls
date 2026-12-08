@@ -80,6 +80,7 @@
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></symbol>
     <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
     <!-- Iconos de marca: se pintan con relleno (clase .icon--fill) -->
@@ -162,7 +163,6 @@
             <h3 class="service-card__title">Corte especializado en seco</h3>
             <p class="service-card__desc">Un corte pensado para la forma natural de tus rizos, tus gustos y el largo que deseas conservar.</p>
             <p class="service-card__price">$60–$80 <span>USD</span></p>
-            <p class="service-card__note">Te confirmo el precio antes de reservar.</p>
 
             <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-1">
               Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -186,7 +186,7 @@
             <h3 class="service-card__title">Definición de rizos</h3>
             <p class="service-card__desc">Una sesión para realzar la forma natural de tus ondas y rizos, con productos y técnicas elegidos para tu cabello.</p>
             <p class="service-card__price">$80–$120 <span>USD</span></p>
-            <p class="service-card__note">El valor varía según la densidad del cabello. Te confirmo el precio antes de reservar.</p>
+            <p class="service-card__note">El valor varía según la densidad del cabello.</p>
 
             <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-2">
               Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -210,7 +210,7 @@
             <h3 class="service-card__title">Revive tus rizos</h3>
             <p class="service-card__desc">Una experiencia de cuidado y aprendizaje para entender tu cabello y construir una rutina que puedas seguir en casa.</p>
             <p class="service-card__price">$140–$180 <span>USD</span></p>
-            <p class="service-card__note">El valor varía según la densidad del cabello. Te confirmo el precio antes de reservar.</p>
+            <p class="service-card__note">El valor varía según la densidad del cabello.</p>
 
             <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-3">
               Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -234,7 +234,7 @@
             <h3 class="service-card__title">Revive tus rizos <span class="service-card__tag">(Infantil)</span></h3>
             <p class="service-card__desc">Una experiencia para tu niña y para ti: aprendan a cuidar sus rizos con paciencia, cariño y una rutina sencilla.</p>
             <p class="service-card__price">$100–$140 <span>USD</span></p>
-            <p class="service-card__note">Según la densidad y las necesidades de su cabello. Te confirmo el precio antes de reservar.</p>
+            <p class="service-card__note">El valor varía según la densidad y las necesidades de su cabello.</p>
 
             <button class="service-card__toggle" type="button" aria-haspopup="dialog" data-panel="servicio-4">
               Ver qué incluye <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
@@ -473,12 +473,12 @@
           <div class="gallery__more-links">
             <a class="social-btn" href="https://www.instagram.com/karimecurls/" target="_blank" rel="noopener">
               <span class="social-btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span>
-              <span class="social-btn__text"><small>Instagram</small>@karimecurls</span>
+              <span class="social-btn__text"><small>Instagram</small><span class="social-btn__handle">@karimecurls</span></span>
               <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </a>
             <a class="social-btn" href="https://www.tiktok.com/@karimecurls.com" target="_blank" rel="noopener">
               <span class="social-btn__icon social-btn__icon--rose" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-tiktok"/></svg></span>
-              <span class="social-btn__text"><small>TikTok</small>@karimecurls.com</span>
+              <span class="social-btn__text"><small>TikTok</small><span class="social-btn__handle">@karimecurls.com</span></span>
               <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
             </a>
           </div>
@@ -558,13 +558,20 @@
             Te respondo para acordar fecha, hora y el precio final según tu cabello.
           </p>
           <ul class="checklist">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Precio confirmado antes de reservar</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Atención solo con cita previa</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Northlake, IL · Área de Chicago</li>
           </ul>
         </div>
 
         <form class="booking-form reveal" id="booking-form" novalidate>
+          <div class="booking-form__head field--full">
+            <span class="booking-form__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <div>
+              <p class="booking-form__title">Solicita tu cita</p>
+              <p class="booking-form__subtitle">Completa tus datos y te respondo por WhatsApp.</p>
+            </div>
+          </div>
+
           <div class="field field--full">
             <label for="f-name">Tu nombre</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
@@ -586,8 +593,23 @@
             <p class="field__error" id="f-service-error" aria-live="polite"></p>
           </div>
 
+          <div class="field field--full">
+            <label for="f-hair">Cuéntanos sobre tu cabello <span class="optional">(opcional)</span></label>
+            <textarea id="f-hair" name="hair" rows="3" placeholder="Ej.: es mi primer corte en seco, estoy en transición, se me encrespa mucho…"></textarea>
+          </div>
+
+          <!-- Aviso destacado: la foto ayuda a dar un estimado más preciso -->
+          <div class="photo-tip field--full" role="note">
+            <span class="photo-tip__icon" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></span>
+            <p>
+              <strong>Envía una foto de tu cabello</strong>
+              Tómala <b>de espaldas</b> y con <b>buena iluminación</b> (mejor con luz natural y sin filtros)
+              y adjúntala en el chat de WhatsApp. Así puedo darte un estimado más preciso.
+            </p>
+          </div>
+
           <div class="field--full">
-            <!-- El href se actualiza en script.js con el nombre y el servicio elegidos -->
+            <!-- El href se actualiza en script.js con el nombre, el servicio y la descripción del cabello -->
             <a class="btn btn--primary btn--lg btn--block" id="booking-wa" href="https://wa.me/14642557087" target="_blank" rel="noopener">
               <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Reservar por WhatsApp
@@ -642,12 +664,12 @@
               <div class="contact-card__social">
                 <a class="social-btn" href="https://www.instagram.com/karimecurls/" target="_blank" rel="noopener">
                   <span class="social-btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span>
-                  <span class="social-btn__text"><small>Instagram</small>@karimecurls</span>
+                  <span class="social-btn__text"><small>Instagram</small><span class="social-btn__handle">@karimecurls</span></span>
                   <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </a>
                 <a class="social-btn" href="https://www.tiktok.com/@karimecurls.com" target="_blank" rel="noopener">
                   <span class="social-btn__icon social-btn__icon--rose" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-tiktok"/></svg></span>
-                  <span class="social-btn__text"><small>TikTok</small>@karimecurls.com</span>
+                  <span class="social-btn__text"><small>TikTok</small><span class="social-btn__handle">@karimecurls.com</span></span>
                   <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </a>
               </div>
@@ -704,7 +726,7 @@
       <p class="site-footer__signature">Karime | Curly Hair Specialist</p>
       <p class="site-footer__legal">
         © <span id="year">2026</span> KarimeCurls. Todos los derechos reservados.
-        Los precios son orientativos en USD y se confirman antes de cada reserva.
+        Los precios son orientativos en USD y se confirman el día de la cita. Por WhatsApp te doy un estimado antes de reservar.
         Las fotos de la galería se publican con el consentimiento de las clientas.
       </p>
     </div>

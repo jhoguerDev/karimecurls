@@ -1,8 +1,0 @@
-{
-  "name": "karimecurls",
-  "compatibility_date": "2026-12-07",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
-}

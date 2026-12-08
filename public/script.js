@@ -227,7 +227,9 @@ function initServiceModal() {
     $('.service-modal__title').innerHTML = card.querySelector('.service-card__title').innerHTML;
     $('.service-modal__desc').textContent = card.querySelector('.service-card__desc').textContent;
     $('.service-modal__pricing .service-card__price').innerHTML = card.querySelector('.service-card__price').innerHTML;
-    $('.service-modal__pricing .service-card__note').textContent = card.querySelector('.service-card__note').textContent;
+    const note = card.querySelector('.service-card__note')?.textContent ?? '';
+    $('.service-modal__pricing .service-card__note').textContent = note;
+    $('.service-modal__pricing .service-card__note').hidden = !note; // no todas las tarjetas tienen nota
     $('.service-modal__steps').replaceChildren(card.querySelector('.steps').cloneNode(true));
     book.dataset.service = card.querySelector('[data-service]').dataset.service;
     dialog.classList.toggle('is-featured', card.classList.contains('service-card--featured'));
@@ -361,6 +363,7 @@ function initBookingForm() {
   const fields = {
     name: form.elements.name,
     service: form.elements.service,
+    hair: form.elements.hair, // opcional, sin validación
   };
 
   // Reglas de validación: devuelven un mensaje de error o '' si todo está bien
@@ -381,11 +384,20 @@ function initBookingForm() {
     return !message;
   };
 
-  const buildMessage = () =>
-    `¡Hola Karime! 👋 Mi nombre es ${fields.name.value.trim()} y me interesa reservar el servicio "${fields.service.value}". ¿Qué disponibilidad tienes?`;
+  const buildMessage = () => {
+    const lines = [
+      `¡Hola Karime! 👋 Mi nombre es ${fields.name.value.trim()} y me interesa reservar el servicio "${fields.service.value}".`,
+    ];
+    const hair = fields.hair?.value.trim();
+    if (hair) lines.push('', `Sobre mi cabello: ${hair}`);
+    // Termina con la frase abierta para que la clienta escriba la fecha que prefiere
+    lines.push('', 'Te envío una foto de mi cabello de espaldas con buena luz 📸', 'Me gustaría mi cita para el día ');
+    return lines.join('\n');
+  };
 
   // El enlace siempre lleva el mensaje actualizado (evita bloqueos de ventanas emergentes)
   const refresh = () => { button.href = buildWhatsAppUrl(buildMessage()); };
+  fields.hair?.addEventListener('input', refresh);
 
   Object.keys(rules).forEach((name) => {
     const input = fields[name];
@@ -410,7 +422,7 @@ function initBookingForm() {
     }
 
     refresh();
-    status.textContent = '¡Listo! Se abrió WhatsApp con tu mensaje. Solo tienes que pulsar "Enviar".';
+    status.textContent = '¡Listo! Se abrió WhatsApp con tu mensaje. Adjunta la foto de tu cabello y pulsa "Enviar".';
   });
 
   // Enter en el campo de nombre también abre WhatsApp
