@@ -363,7 +363,8 @@ function initBookingForm() {
   const fields = {
     name: form.elements.name,
     service: form.elements.service,
-    hair: form.elements.hair, // opcional, sin validación
+    hair: form.elements.hair,         // opcional, sin validación
+    schedule: form.elements.schedule, // opcional, sin validación
   };
 
   // Reglas de validación: devuelven un mensaje de error o '' si todo está bien
@@ -384,20 +385,26 @@ function initBookingForm() {
     return !message;
   };
 
+  // Mensaje con las etiquetas en negrita (*texto* en WhatsApp); los campos opcionales
+  // vacíos se omiten y el recordatorio de la foto va al final, también en negrita
   const buildMessage = () => {
-    const lines = [
-      `¡Hola Karime! 👋 Mi nombre es ${fields.name.value.trim()} y me interesa reservar el servicio "${fields.service.value}".`,
-    ];
     const hair = fields.hair?.value.trim();
-    if (hair) lines.push('', `Sobre mi cabello: ${hair}`);
-    // Termina con la frase abierta para que la clienta escriba la fecha que prefiere
-    lines.push('', 'Te envío una foto de mi cabello de espaldas con buena luz 📸', 'Me gustaría mi cita para el día ');
+    const schedule = fields.schedule?.value.trim();
+    const lines = [
+      '¡Hola Karime! 👋',
+      '',
+      `*Mi nombre es:* ${fields.name.value.trim()}`,
+      `*Me interesa reservar el servicio:* ${fields.service.value}`,
+    ];
+    if (hair) lines.push(`*Sobre mi cabello:* ${hair}`);
+    if (schedule) lines.push(`*Mi disponibilidad:* ${schedule}`);
+    lines.push('', '📸 *Te envío una foto de mi cabello de espaldas y con buena luz.*');
     return lines.join('\n');
   };
 
   // El enlace siempre lleva el mensaje actualizado (evita bloqueos de ventanas emergentes)
   const refresh = () => { button.href = buildWhatsAppUrl(buildMessage()); };
-  fields.hair?.addEventListener('input', refresh);
+  [fields.hair, fields.schedule].forEach((input) => input?.addEventListener('input', refresh));
 
   Object.keys(rules).forEach((name) => {
     const input = fields[name];
