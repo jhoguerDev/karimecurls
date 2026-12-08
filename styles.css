@@ -20,7 +20,7 @@
    ========================================================================== */
 :root {
   /* --- Paleta de marca (estricta) --- */
-  --color-sage:  #B4C5B4;  /* Verde salvia: fondos de sección, botones secundarios, detalles */
+  --color-sage:  #8FA88F;  /* Verde salvia: fondos de sección, botones secundarios, detalles */
   --color-cream: #F7F5F0;  /* Crema/Hueso: fondo principal y texto sobre oscuro */
   --color-rose:  #E8A8AA;  /* Rosa empolvado: botones principales y destacados */
   --color-ink:   #2B2B2B;  /* Texto principal */
@@ -30,14 +30,14 @@
      usamos una versión oscurecida que cumple WCAG AA (≈5.5:1). */
   --color-rose-text:  #9A4A50;
   --color-rose-hover: #DF9396;
-  --color-sage-hover: #A3B7A3;
-  --color-sage-soft:  #E4EBE4;   /* tinte suave para fondos de iconos/secciones */
+  --color-sage-hover: #7E997E;
+  --color-sage-soft:  #D6E0D6;   /* tinte suave para fondos de iconos/secciones */
   --color-rose-soft:  #F6DCDD;   /* tinte suave de rosa: degradados e indicadores activos */
   --color-rose-mist:  #FDF5F5;   /* rosa casi blanco: superficies rosadas, hover y error */
   --color-cream-light:#FBFAF7;   /* crema aclarado: base de las superficies */
   --color-placeholder:#767676;   /* gris de la tinta: mínimo AA (4.5:1) sobre blanco */
-  --rgb-sage-deep:    75, 90, 75; /* salvia oscurecido (RGB) para sombras verdosas */
-  --color-ink-soft:   #4A4A4A;   /* texto secundario: 8.5:1 crema · 4.9:1 salvia */
+  --rgb-sage-deep:    62, 80, 62; /* salvia oscurecido (RGB) para sombras verdosas */
+  --color-ink-soft:   #4A4A4A;   /* texto secundario: 8.5:1 crema (sobre salvia se usa --color-ink) */
   --color-white:      #FFFFFF;
   --color-line:       rgba(43, 43, 43, .12);
   --color-error:      #A3262A;
@@ -72,7 +72,7 @@
   /* Superficies con volumen (lenguaje visual de las tarjetas de servicios):
      brillo en una esquina + base blanca, sombra en capas y borde como sombra interior */
   --surface:
-    radial-gradient(120% 60% at 0% 0%, rgba(228, 235, 228, .85) 0%, rgba(228, 235, 228, 0) 60%),
+    radial-gradient(120% 60% at 0% 0%, rgba(214, 224, 214, .85) 0%, rgba(214, 224, 214, 0) 60%),
     linear-gradient(180deg, var(--color-white) 0%, var(--color-cream-light) 100%);
   --surface-rose:
     radial-gradient(120% 60% at 100% 0%, rgba(232, 168, 170, .28) 0%, rgba(232, 168, 170, 0) 60%),
@@ -100,8 +100,12 @@
   --shadow-tile-rose: 0 6px 14px -6px rgba(154, 74, 80, .55), inset 0 1px 0 rgba(255, 255, 255, .6);
   --radius-tile: 14px;
 
-  /* Sombra de texto para el rosa claro: un filo nítido + halo suave en rosa oscuro */
-  --shadow-text-rose: 0 1px 0 rgba(154, 74, 80, .28), 0 2px 10px rgba(154, 74, 80, .18);
+  /* Sombra de texto para el rosa claro (sin cambiar el color): contorno fino que define
+     la letra + sombra inferior nítida + halo suave, todo en rosa oscuro */
+  --shadow-text-rose:
+    0 0 1px rgba(154, 74, 80, .55),
+    0 1px 0 rgba(154, 74, 80, .35),
+    0 3px 12px rgba(154, 74, 80, .18);
 
   --header-h:  72px;
   --container: 1160px;
@@ -184,7 +188,7 @@ h1, h2, h3 {
 /* Las palabras en <em> dentro de títulos imitan el estilo de flyer (cursiva) */
 h1 em, h2 em, .logo__text em {
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500; /* mismo grosor que el resto del título: el rosa claro gana presencia */
 }
 
 .eyebrow {
@@ -238,7 +242,7 @@ h1 em, h2 em, .logo__text em {
 }
 .section--sage .eyebrow { color: var(--color-ink); }
 .section--sage .eyebrow::before { background: var(--color-cream); }
-.section--sage .section-lead { color: var(--color-ink); }
+.section--sage .section-lead { color: var(--color-ink); } /* el gris secundario no llega a AA sobre salvia */
 .section--tint { background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-sage-soft) 100%); }
 
 .section-head {
@@ -1300,7 +1304,7 @@ h1 em, h2 em, .logo__text em {
   padding-top: var(--space-xl);
   background:
     radial-gradient(50% 60% at 100% 0%, rgba(232, 168, 170, .10) 0%, rgba(232, 168, 170, 0) 70%),
-    radial-gradient(60% 50% at 0% 100%, rgba(180, 197, 180, .10) 0%, rgba(180, 197, 180, 0) 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(143, 168, 143, .10) 0%, rgba(143, 168, 143, 0) 70%),
     var(--color-ink);
   color: var(--color-cream);
 }

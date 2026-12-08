@@ -416,7 +416,7 @@ function initImagePlaceholders() {
     const file = (img.getAttribute('src') || '').split('/').pop();
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-        <rect width="100%" height="100%" fill="#B4C5B4"/>
+        <rect width="100%" height="100%" fill="#8FA88F"/>
         <circle cx="${w / 2}" cy="${h / 2 - 50}" r="46" fill="#F7F5F0" opacity=".7"/>
         <text x="50%" y="${h / 2 + 40}" text-anchor="middle" font-family="Georgia, serif" font-size="${Math.round(w / 18)}" fill="#2B2B2B">${file}</text>
         <text x="50%" y="${h / 2 + 40 + w / 14}" text-anchor="middle" font-family="Arial, sans-serif" font-size="${Math.round(w / 32)}" fill="#2B2B2B">Sustituir por foto real</text>
