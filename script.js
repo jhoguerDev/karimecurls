@@ -129,6 +129,68 @@ function initReveal() {
 
 
 /* ==========================================================================
+   Hero: carrusel de 5 imágenes con fundido y avance automático.
+   El tiempo lo marca la animación CSS de la barra del punto activo
+   (al terminar pasa a la siguiente), así pausar/reanudar queda sincronizado.
+   ========================================================================== */
+function initHeroSlider() {
+  const slider = document.querySelector('.hero-slider');
+  if (!slider) return;
+
+  const slides = [...slider.querySelectorAll('.hero-slider__slide')];
+  const dots = [...slider.querySelectorAll('.hero-slider__dot')];
+  const prev = slider.querySelector('[data-hero="prev"]');
+  const next = slider.querySelector('[data-hero="next"]');
+  let current = 0;
+
+  const show = (index) => {
+    current = (index + slides.length) % slides.length; // navegación circular
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      // Carga anticipada de la siguiente imagen para que el fundido no muestre un hueco
+      if (i === (current + 1) % slides.length) slide.querySelector('img').loading = 'eager';
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === current);
+      if (i === current) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
+  prev?.addEventListener('click', () => show(current - 1));
+  next?.addEventListener('click', () => show(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+  // Deslizar con el dedo en móviles
+  let startX = null;
+  slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  // Avance automático (desactivado si el usuario prefiere menos movimiento)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  slider.classList.add('is-autoplay');
+  dots.forEach((dot) => dot.querySelector('span')
+    ?.addEventListener('animationend', () => show(current + 1)));
+
+  // Pausa al pasar el ratón, al navegar sus controles con teclado o con la pestaña oculta
+  const setPaused = (paused) => slider.classList.toggle('is-paused', paused);
+  const keyboardFocus = () => Boolean(slider.querySelector(':focus-visible'));
+  slider.addEventListener('mouseenter', () => setPaused(true));
+  slider.addEventListener('mouseleave', () => setPaused(keyboardFocus()));
+  slider.addEventListener('focusin', () => { if (keyboardFocus()) setPaused(true); });
+  slider.addEventListener('focusout', (e) => { if (!slider.contains(e.relatedTarget)) setPaused(false); });
+  document.addEventListener('visibilitychange', () => setPaused(document.hidden));
+}
+
+
+/* ==========================================================================
    Servicios: acordeón + botones "Reservar este servicio"
    ========================================================================== */
 function initServices() {
@@ -389,6 +451,7 @@ function initYear() {
 document.addEventListener('DOMContentLoaded', () => {
   initImagePlaceholders();
   initHeader();
+  initHeroSlider();
   initMobileMenu();
   initActiveNav();
   initReveal();

@@ -94,7 +94,7 @@
   <header class="site-header" id="header">
     <div class="container site-header__inner">
       <a href="#inicio" class="logo" aria-label="KarimeCurls, ir al inicio">
-        <span class="logo__mark" aria-hidden="true">K</span>
+        <img class="logo__mark" src="assets/favicon.svg" alt="" width="42" height="42">
         <span class="logo__text">Karime<em>Curls</em></span>
       </a>
 
@@ -122,8 +122,15 @@
   <main id="main">
 
     <!-- ===================== 2. HERO ===================== -->
-    <!-- Fondo claro: assets/hero-curls.svg; si agregas assets/hero.jpg se mostrará encima (ver styles.css, sección .hero) -->
+    <!-- Fondo claro: 5 ilustraciones de rizos (assets/hero-curls*.svg) que se funden cada 5 s (ver styles.css, sección .hero) -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__bg-slide"></span>
+        <span class="hero__bg-slide"></span>
+        <span class="hero__bg-slide"></span>
+        <span class="hero__bg-slide"></span>
+        <span class="hero__bg-slide"></span>
+      </div>
       <div class="container hero__content">
         <p class="eyebrow">Northlake, IL · Área de Chicago</p>
         <h1 class="hero__title" id="hero-title">
@@ -560,14 +567,6 @@
         </div>
 
         <form class="booking-form reveal" id="booking-form" novalidate>
-          <div class="booking-form__head field--full">
-            <span class="booking-form__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
-            <div>
-              <p class="booking-form__title">Solicita tu cita</p>
-              <p class="booking-form__subtitle">Dos datos y listo: te respondo por WhatsApp.</p>
-            </div>
-          </div>
-
           <div class="field field--full">
             <label for="f-name">Tu nombre</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
@@ -604,65 +603,72 @@
 
     <!-- ===================== 8. CONTACTO ===================== -->
     <section class="section" id="contacto" aria-labelledby="contacto-title">
-      <div class="container contact">
-        <div class="contact__info reveal">
+      <div class="container">
+        <header class="section-head reveal">
           <p class="eyebrow">Contacto</p>
           <h2 class="section-title" id="contacto-title">Hablemos de <em>tus rizos</em></h2>
+          <p class="section-lead">Escríbeme o llámame: respondo personalmente cada mensaje.</p>
+        </header>
 
-          <ul class="contact__list">
-            <li>
-              <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-map-pin"/></svg></span>
-              <div>
-                <strong>Dirección</strong>
-                <p>Northlake, IL | Área de Chicago<br><small>La dirección exacta se comparte al confirmar tu cita.</small></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-              <div>
-                <strong>Teléfono</strong>
-                <p><a class="contact-link" href="tel:+14642557087">464 255 7087<svg class="icon contact-link__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact__icon" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-whatsapp"/></svg></span>
-              <div>
-                <strong>WhatsApp</strong>
-                <p><a class="contact-link contact-link--wa" href="https://wa.me/14642557087" target="_blank" rel="noopener" data-wa-link>Escríbeme por WhatsApp<svg class="icon contact-link__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
-              <div>
-                <strong>Horario</strong>
-                <!-- TODO: confirma el horario real -->
-                <p>Martes a sábado: 9:00 a. m. – 6:00 p. m.<br><small>Solo con cita previa.</small></p>
-              </div>
-            </li>
-            <li>
-              <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span>
-              <div>
-                <strong>Redes</strong>
-                <p class="contact-links">
-                  <a class="contact-link" href="https://www.instagram.com/karimecurls/" target="_blank" rel="noopener">
-                    <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>@karimecurls
-                  </a>
-                  <a class="contact-link" href="https://www.tiktok.com/@karimecurls.com" target="_blank" rel="noopener">
-                    <svg class="icon icon--fill" aria-hidden="true"><use href="#i-tiktok"/></svg>@karimecurls.com
-                  </a>
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <div class="contact">
+          <div class="contact-card reveal">
+            <div class="contact-card__actions">
+              <a class="btn btn--primary btn--lg btn--block" href="https://wa.me/14642557087" target="_blank" rel="noopener" data-wa-link>
+                <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Escríbeme por WhatsApp
+              </a>
+              <a class="btn btn--secondary btn--lg btn--block" href="tel:+14642557087">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                Llamar · 464 255 7087
+              </a>
+            </div>
 
-        <div class="contact__map reveal">
-          <iframe
-            title="Mapa de Northlake, IL"
-            src="https://maps.google.com/maps?q=Northlake%2C%20IL&z=13&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+            <ul class="contact-card__info">
+              <li>
+                <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-map-pin"/></svg></span>
+                <div>
+                  <strong>Ubicación</strong>
+                  Northlake, IL · Área de Chicago
+                  <small>La dirección exacta se comparte al confirmar tu cita.</small>
+                </div>
+              </li>
+              <li>
+                <span class="contact__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+                <div>
+                  <strong>Horario</strong>
+                  <!-- TODO: confirma el horario real -->
+                  Martes a sábado · 9:00 a. m. – 6:00 p. m.
+                  <small>Solo con cita previa.</small>
+                </div>
+              </li>
+            </ul>
+
+            <div>
+              <p class="contact-card__label">Sígueme</p>
+              <div class="contact-card__social">
+                <a class="social-btn" href="https://www.instagram.com/karimecurls/" target="_blank" rel="noopener">
+                  <span class="social-btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-instagram"/></svg></span>
+                  <span class="social-btn__text"><small>Instagram</small>@karimecurls</span>
+                  <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </a>
+                <a class="social-btn" href="https://www.tiktok.com/@karimecurls.com" target="_blank" rel="noopener">
+                  <span class="social-btn__icon social-btn__icon--rose" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-tiktok"/></svg></span>
+                  <span class="social-btn__text"><small>TikTok</small>@karimecurls.com</span>
+                  <svg class="icon social-btn__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__map reveal">
+            <iframe
+              title="Mapa de Northlake, IL"
+              src="https://maps.google.com/maps?q=Northlake%2C%20IL&z=13&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <p class="contact__map-badge"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>Northlake, IL</p>
+          </div>
         </div>
       </div>
     </section>
@@ -673,7 +679,7 @@
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
         <a href="#inicio" class="logo logo--light" aria-label="KarimeCurls, volver al inicio">
-          <span class="logo__mark" aria-hidden="true">K</span>
+          <img class="logo__mark" src="assets/favicon.svg" alt="" width="42" height="42">
           <span class="logo__text">Karime<em>Curls</em></span>
         </a>
         <p>Especialista en cabello rizado, ondulado y afro en Northlake, IL y el área de Chicago.</p>
